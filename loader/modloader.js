@@ -1,6 +1,6 @@
 /* JolafGD Mod Loader v1 — incluir en index.html ANTES del código del juego */
 (() => {
-  const STORE = window.JOLAF_STORE_URL || 'https://TU-CUENTA.alwaysdata.net';
+  const STORE = window.JOLAF_STORE_URL || 'https://TU-USUARIO.github.io/TU-REPO';
   const KEY = 'jolaf.mods';
   const listeners = {};
   const running = {};
@@ -14,7 +14,7 @@
     // eventos: el juego llama Mods.emit('level:start', {...}) y los mods escuchan con mod.on(...)
     emit(ev, data) { (listeners[ev] || []).slice().forEach(f => { try { f.fn(data); } catch (e) { console.error('[mod]', ev, e); } }); },
 
-    async fetchList() { const r = await fetch(STORE + '/api/mods.php'); if (!r.ok) throw new Error('Tienda no disponible'); return r.json(); },
+    async fetchList() { const r = await fetch(STORE + '/mods.json'); if (!r.ok) throw new Error('Tienda no disponible'); return r.json(); },
 
     async install(info) {
       const code = await (await fetch(`${STORE}/mods/${info.id}/main.js`)).text();
